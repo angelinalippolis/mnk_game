@@ -1,18 +1,21 @@
 [project]
-name = "mnk-game"
+name = "mnk"
 version = "0.1.0"
-description = "Add your description here"
+description = "mnk game featuring an AI opponent and multiple game modes."
 readme = "README.md"
 authors = [
     { name = "Angelina", email = "angelinalippolis@icloud.com" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = [
     "numpy>=2.5.5",
 ]
 
-[project.scripts]
-mnk-game = "mnk_game:main"
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
