@@ -1,4 +1,7 @@
-class Player:
+from abc import ABC, abstractmethod
+
+
+class Player(ABC):
     """represents a player in the game."""
 
     def __init__(self, name: str, player_number: int):
@@ -50,5 +53,13 @@ class Player:
             return number
         raise ValueError(f"number must be 1 or 2. received {number} instead.")
 
-    def choose_move(self, board):
-        pass
+    @abstractmethod
+    def choose_move(self, board) -> tuple:
+        """defines a method that returns a tuple (row, col) of a possible move on the board. has to be implemented and specified in each of player's subclasses.
+
+        Args:
+            board (_type_): the board evaluates if the chosen move is valid.
+
+        Returns:
+            tuple: placeholder -> all subclasses have to return a tuple of row and column.
+        """
