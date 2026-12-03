@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
-
+from .board import Board
 
 class Player(ABC):
-    """represents a player in the game."""
+    """represent a player in the game."""
 
     def __init__(self, name: str, player_number: int):
         self.name = self._validate_name(name)
@@ -10,7 +10,7 @@ class Player(ABC):
 
     @staticmethod
     def _validate_name(name: str) -> str:
-        """validates name before assigning said value to object's name attribute.
+        """validate name before assigning said value to object's name attribute.
 
         Args:
             name (str): name to be checked
@@ -34,7 +34,7 @@ class Player(ABC):
 
     @staticmethod
     def _validate_player_number(number: int) -> int:
-        """validates player_number before assigning said value to object's number attribute.
+        """validate player_number before assigning said value to object's number attribute.
         Args:
             number (int): number to be checked
 
@@ -54,12 +54,13 @@ class Player(ABC):
         raise ValueError(f"number must be 1 or 2. received {number} instead.")
 
     @abstractmethod
-    def choose_move(self, board) -> tuple:
+    def choose_move(self, board: Board) -> tuple:
         """defines a method that returns a tuple (row, col) of a possible move on the board. has to be implemented and specified in each of player's subclasses.
+            choose_move() never changes the board's state or places items. the method only chooses a move. 
 
         Args:
-            board (_type_): the board evaluates if the chosen move is valid.
+            board (Board): choose_move chooses based on the board's dimensions.
 
         Returns:
-            tuple: placeholder -> all subclasses have to return a tuple of row and column.
+            tuple: placeholder -> all subclasses have to return a tuple of row and column with zero-based coordinates.
         """
