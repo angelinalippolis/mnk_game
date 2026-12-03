@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
+
 from .board import Board
+
 
 class Player(ABC):
     """represent a player in the game."""
@@ -56,7 +58,7 @@ class Player(ABC):
     @abstractmethod
     def choose_move(self, board: Board) -> tuple:
         """defines a method that returns a tuple (row, col) of a possible move on the board. has to be implemented and specified in each of player's subclasses.
-            choose_move() never changes the board's state or places items. the method only chooses a move. 
+            choose_move() never changes the board's state or places items. the method only chooses a move.
 
         Args:
             board (Board): choose_move chooses based on the board's dimensions.
