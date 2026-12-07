@@ -2,6 +2,8 @@ import numpy as np
 
 
 class Board:
+    """the Board class stores the state of the game board and knows the rules according to which a move is valid
+    """
     def __init__(self, m: int, n: int, k: int):
         """creates an empty board with m rows and n columns
         Args:
@@ -19,11 +21,13 @@ class Board:
             if isinstance(value, bool):
                 raise TypeError("Booleans are invalid")
             if not isinstance(value, int):
-                raise TypeError(f"{value} is an incorrect type")
+                raise TypeError(f"expected int. received {type(value).__name__} instead ")
             if value < 1:
-                raise ValueError(
-                    f"{value} is smaller than one therefore an invalid value"
-                )
+                raise ValueError(f"{value} is smaller than one therefore an invalid value")
+
+        if m>10 or n>10: 
+            raise ValueError(f"m:{m} or n:{n} must be at most 10")
+                
 
         if k > max(m, n):
             raise ValueError(f"{k} cannot be bigger than the max of {m} and {n}")
@@ -33,7 +37,7 @@ class Board:
         self.k = k
         self.array = np.zeros((m, n), dtype=int)
 
-    def place(self, row: int, col: int, player_number: int):
+    def place(self, row: int, col: int, player_number: int) -> None:
         """places a piece at the given position if the move is valid
 
         Args:
@@ -53,7 +57,7 @@ class Board:
             if isinstance(value, bool):
                 raise TypeError("Booleans are invalid")
             if not isinstance(value, int):
-                raise TypeError(f"{value} is an incorrect type")
+                raise TypeError(f"expected int. received {(type(value)).__name__} instead")
 
         if player_number not in (1, 2):
             raise ValueError(f"{player_number} is an invalid value")
