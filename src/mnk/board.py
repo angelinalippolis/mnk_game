@@ -70,6 +70,28 @@ class Board:
 
         self.array[row, col] = player_number
 
+    def free_cells(self) -> list[tuple[int, int]]:
+        """Analyzes the board's state for free cells. Starting in the first row, going through all columns in said row and so on and so forth.
+
+        Returns:
+            list[tuple[int, int]]: Return a list of free cells, if any were found. Return empty list, if none were found.
+        """
+        available_cells = []
+        for row in range(self.m):
+            for col in range(self.n):
+                if self.array[row, col] == EMPTY_CELL:
+                    available_cells.append((row, col))
+
+        return available_cells
+
+    def is_full(self) -> bool:
+        """Evaluates if the board is full and therefore has no free cells.
+
+        Returns:
+            bool: True if no cells are free, otherwise False.
+        """
+        return not self.free_cells()
+
     def display(self):
         """prints the board with column letters and row numbers to the console without modifying the board"""
         symbols = {EMPTY_CELL: ".", PLAYER_1: "X", PLAYER_2: "O"}
