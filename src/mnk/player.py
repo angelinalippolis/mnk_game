@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 
 from .board import Board
+from .functions import validate_player_number
 
 
 class Player(ABC):
@@ -8,7 +9,7 @@ class Player(ABC):
 
     def __init__(self, name: str, player_number: int):
         self.name = self._validate_name(name)
-        self.player_number = self._validate_player_number(player_number)
+        self.player_number = validate_player_number(player_number)
 
     @staticmethod
     def _validate_name(name: str) -> str:
@@ -33,27 +34,6 @@ class Player(ABC):
                 "name must not be an empty string or consist of only whitespace."
             )
         return name
-
-    @staticmethod
-    def _validate_player_number(number: int) -> int:
-        """validate player_number before assigning said value to object's number attribute.
-        Args:
-            number (int): number to be checked
-
-        Raises:
-            TypeError: if number is not of type int
-            ValueError: if number is not 1 or 2
-
-        Returns:
-            int: validated number
-        """
-        if type(number) is not int:
-            raise TypeError(
-                f"number must be of type int. received {type(number)} instead."
-            )
-        if number in (1, 2):
-            return number
-        raise ValueError(f"number must be 1 or 2. received {number} instead.")
 
     @abstractmethod
     def choose_move(self, board: Board) -> tuple:

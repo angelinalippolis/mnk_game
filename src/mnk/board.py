@@ -1,9 +1,12 @@
 import numpy as np
 
+from .constants import COLUMN_HEADER, EMPTY_CELL, MAX_LENGTH, PLAYER_1, PLAYER_2
+from .functions import require_int, validate_player_number
+
 
 class Board:
-    """the Board class stores the state of the game board and knows the rules according to which a move is valid
-    """
+    """the Board class stores the state of the game board and knows the rules according to which a move is valid"""
+
     def __init__(self, m: int, n: int, k: int):
         """creates an empty board with m rows and n columns
         Args:
@@ -18,16 +21,15 @@ class Board:
             ValueError: if k is bigger than the max of m and n
         """
         for value in (m, n, k):
-            if isinstance(value, bool):
-                raise TypeError("Booleans are invalid")
-            if not isinstance(value, int):
-                raise TypeError(f"expected int. received {type(value).__name__} instead ")
-            if value < 1:
-                raise ValueError(f"{value} is smaller than one therefore an invalid value")
+            require_int(value)
 
-        if m>10 or n>10: 
-            raise ValueError(f"m:{m} or n:{n} must be at most 10")
-                
+            if value < 1:
+                raise ValueError(
+                    f"{value} is smaller than one therefore an invalid value"
+                )
+
+        if m > MAX_LENGTH or n > MAX_LENGTH:
+            raise ValueError(f"m:{m} or n:{n} must be at most as long as {MAX_LENGTH}")
 
         if k > max(m, n):
             raise ValueError(f"{k} cannot be bigger than the max of {m} and {n}")
@@ -49,18 +51,13 @@ class Board:
             TypeError: if any argument is of class bool
             TypeError: if any argument is not of class int
             ValueError: if player_number is not 1 or 2
-            ValueError: if row or col is outside the board or negative 
+            ValueError: if row or col is outside the board or negative
             ValueError: if the selected field is already occupied
         """
 
-        for value in (row, col, player_number):
-            if isinstance(value, bool):
-                raise TypeError("Booleans are invalid")
-            if not isinstance(value, int):
-                raise TypeError(f"expected int. received {(type(value)).__name__} instead")
-
-        if player_number not in (1, 2):
-            raise ValueError(f"{player_number} is an invalid value")
+        require_int(row, "row")
+        require_int(col, "col")
+        validate_player_number(player_number)
 
         if row >= self.m or row < 0:
             raise ValueError(f"{row} is either too big or too small")
@@ -68,20 +65,40 @@ class Board:
         if col >= self.n or col < 0:
             raise ValueError(f"{col} is either too big or too small")
 
-        if self.array[row, col] != 0:
+        if self.array[row, col] != EMPTY_CELL:
             raise ValueError("The selected field is already occupied")
 
         self.array[row, col] = player_number
 
-    def display(self):
-        """prints the board with column letters and row numbers to the console without modifying the board
+    def free_cells(self) -> list[tuple[int, int]]:
+        """Analyzes the board's state for free cells. Starting in the first row, going through all columns in said row and so on and so forth.
+
+        Returns:
+            list[tuple[int, int]]: Return a list of free cells, if any were found. Return empty list, if none were found.
         """
-        symbols = {0: ".", 1: "X", 2: "O"}
-        letters = "ABCDEFGHIJ"
+        available_cells = []
+        for row in range(self.m):
+            for col in range(self.n):
+                if self.array[row, col] == EMPTY_CELL:
+                    available_cells.append((row, col))
+
+        return available_cells
+
+    def is_full(self) -> bool:
+        """Evaluates if the board is full and therefore has no free cells.
+
+        Returns:
+            bool: True if no cells are free, otherwise False.
+        """
+        return not self.free_cells()
+
+    def display(self):
+        """prints the board with column letters and row numbers to the console without modifying the board"""
+        symbols = {EMPTY_CELL: ".", PLAYER_1: "X", PLAYER_2: "O"}
 
         print(" ", end="  ")
         for col in range(self.n):
-            print(letters[col], end=" ")
+            print(COLUMN_HEADER[col], end=" ")
         print()
 
         for row in range(self.m):
